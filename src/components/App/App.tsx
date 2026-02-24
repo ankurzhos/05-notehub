@@ -19,11 +19,8 @@ export default function App() {
   const [isOpen, setIsOpen] = useState(false);
 
   const debouncedSearch = useDebouncedCallback((value: string) => {
-    const isSearchExist = value.trim().length > 0;
-    if (isSearchExist) {
-      setSearch(value);
-      setCurrentPage(1);
-    }
+    setSearch(value.trim());
+    setCurrentPage(1);
   }, 500);
 
   const { data, isError, isLoading } = useQuery({

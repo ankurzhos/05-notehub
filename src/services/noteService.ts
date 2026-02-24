@@ -23,9 +23,11 @@ export const fetchNotes = async ({
   page = 1,
   perPage = 12,
   search = "",
+  tag,
+  sortBy,
 }: FetchNotesParams): Promise<FetchNotesResponse> => {
-  const { data } = await axios.get<FetchNotesResponse>("./notes", {
-    params: { page, perPage, search },
+  const { data } = await axios.get<FetchNotesResponse>("/notes", {
+    params: { page, perPage, search, tag, sortBy },
   });
   return data;
 };

@@ -5,7 +5,7 @@ import { createNote } from "../../services/noteService";
 import type { NoteTag } from "../../types/note";
 import css from "./NoteForm.module.css";
 
-interface Props {
+interface NoteFormProps {
   onClose: () => void;
 }
 
@@ -17,7 +17,7 @@ const validationSchema = Yup.object({
     .required(),
 });
 
-export default function NoteForm({ onClose }: Props) {
+export default function NoteForm({ onClose }: NoteFormProps) {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
@@ -60,8 +60,8 @@ export default function NoteForm({ onClose }: Props) {
             <option value="Personal">Personal</option>
             <option value="Meeting">Meeting</option>
             <option value="Shopping">Shopping</option>
-            <ErrorMessage className={css.error} name="tag" component="span" />
           </Field>
+          <ErrorMessage className={css.error} name="tag" component="span" />
         </div>
         <div className={css.actions}>
           <button className={css.cancelButton} type="button" onClick={onClose}>
